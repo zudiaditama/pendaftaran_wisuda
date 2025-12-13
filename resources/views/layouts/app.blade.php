@@ -9,18 +9,17 @@
     
     <style>
         :root {
-            --sidebar-bg: #0b3c39; /* Warna hijau gelap */
+            --sidebar-bg: #0b3c39; 
             --active-item-bg: rgba(255, 255, 255, 0.1);
             --active-line-color: #fff;
             --main-text-color: #495057;
             --light-bg: #f8f9fa;
             --primary-green: #0d847c;
             --primary-blue: #007bff;
-            --primary-orange: #ffc107; /* Warna Log out */
+            --primary-orange: #ffc107; 
         }
         body { background-color: var(--light-bg); margin: 0; padding: 0; font-family: sans-serif; }
         
-        /* === SIDEBAR STYLES === */
         .sidebar {
             width: 250px;
             background-color: var(--sidebar-bg);
@@ -34,8 +33,6 @@
         .sidebar-header {
             padding: 20px 0 10px;
             text-align: center;
-            /* Hapus border bawah yang terlihat di mockup yang duplikat */
-            /* border-bottom: 1px solid rgba(255, 255, 255, 0.1); */ 
         }
         .sidebar-header img {
             width: 60px;
@@ -67,16 +64,15 @@
             font-weight: 600;
         }
         
-        /* === TOP NAVIGATION & CONTENT === */
         .top-nav {
             display: flex;
             justify-content: flex-end;
             align-items: center;
-            padding: 5px 20px; /* Padding lebih kecil */
+            padding: 5px 20px; 
             background: white;
             border-bottom: 1px solid #eee;
             margin-left: 250px;
-            height: 70px; /* Tinggikan sedikit agar tombol log out terlihat proporsional */
+            height: 70px;
         }
         .content-area {
             margin-left: 250px;
@@ -90,7 +86,7 @@
             padding: 8px 15px;
             border-radius: 3px;
             text-decoration: none;
-            line-height: 1; /* Penting untuk menjaga tinggi tombol */
+            line-height: 1; 
         }
         .bell-icon {
             font-size: 1.2rem; 
@@ -108,7 +104,7 @@
 
     <div class="sidebar">
         <div class="sidebar-header">
-            {{-- HANYA FOTO PROFIL DAN NAMA PROFIL --}}
+            
             <img src="https://via.placeholder.com/60/007bff/ffffff?text=P" alt="Profil">
             <h5>Profil</h5>
         </div>
@@ -119,8 +115,8 @@
             <li class="{{ $current_route == 'pendaftaran' ? 'active' : '' }}">
                 <a href="{{ url('/pendaftaran') }}"><i class="fas fa-graduation-cap"></i> Pendaftaran Wisuda</a>
             </li>
-            <li class="{{ $current_route == 'upload' ? 'active' : '' }}">
-                <a href="{{ url('/Berkas') }}"><i class="fas fa-upload"></i> Upload Dokumen</a>
+            <li class="{{ $current_route == 'upload-berkas' ? 'active' : '' }}">
+                <a href="{{ url('/upload-berkas') }}"><i class="fas fa-upload"></i> Upload Dokumen</a>
             </li>
             <li class="{{ $current_route == 'pembayaran' ? 'active' : '' }}">
                 <a href="{{ url('/pembayaran') }}"><i class="fas fa-money-bill-wave"></i> Pembayaran</a>
@@ -137,7 +133,6 @@
         </ul>
     </div>
 
-    {{-- HANYA ADA DI TOP NAV --}}
     <div class="top-nav">
         <div class="dropdown me-3">
             <button class="btn p-0 bell-icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="border: none; background: none;">

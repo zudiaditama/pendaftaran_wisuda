@@ -3,7 +3,6 @@
 @section('content')
 <h2 class="mb-4" style="color: var(--main-text-color);">Pendaftaran Wisuda</h2>
 
-{{-- Step Indicator --}}
 <div class="d-flex mb-4">
     <div class="p-2 me-3 fw-bold" style="background-color: var(--primary-green); color: white; border-radius: 5px; display: flex; align-items: center;"><i class="fas fa-check me-2"></i> Identitas</div>
     <div class="p-2 me-3 border border-secondary rounded" style="color: var(--main-text-color); display: flex; align-items: center;"><i class="far fa-square me-2"></i> Dokumen</div>

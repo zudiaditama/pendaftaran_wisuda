@@ -23,7 +23,7 @@ class BerkasController extends Controller
             'krs_terpenuhi' => 'nullable|mimes:pdf|max:4096',
         ]);
 
-        // ambil pendaftaran user
+        
         $pendaftaran = Auth::user()->pendaftaran;
 
         $berkas = BerkasPersyaratan::firstOrCreate([

@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
 @section('content')
-{{-- Menghapus class mb-4 dan mengganti dengan padding agar sesuai jarak di mockup --}}
+
 <h2 class="mb-5" style="color: var(--main-text-color);">Sistem Pendaftaran Wisuda</h2>
 <div class="mb-5" style="border-radius: 50%; width: 20px; height: 20px; background-color: #f0f0f0;"></div>
 
 <div class="row">
-    {{-- Status Pendaftaran --}}
+    
     <div class="col-md-4 mb-3">
         <div class="card p-3 text-center" style="background-color: #0d847c; color: white; height: 100%;">
             <div class="d-flex justify-content-center align-items-center mb-2">
@@ -21,7 +21,7 @@
         </div>
     </div>
     
-    {{-- Status Pembayaran --}}
+    
     <div class="col-md-4 mb-3">
         <div class="card p-3 text-center" style="background-color: #0d847c; color: white; height: 100%;">
             <div class="d-flex justify-content-center align-items-center mb-2">
@@ -31,7 +31,7 @@
         </div>
     </div>
     
-    {{-- Pengumuman --}}
+    
     <div class="col-md-4 mb-3">
         <div class="card p-3 text-center" style="background-color: #0d847c; color: white; height: 100%;">
             <div class="d-flex justify-content-center align-items-center mb-2">
@@ -41,7 +41,5 @@
         </div>
     </div>
 </div>
-
-{{-- **CATATAN:** Bagian tombol menu cepat (Formulir, Upload, Pembayaran) yang ada di mockup sebelumnya telah dihapus agar persis seperti gambar yang Anda kirimkan saat ini. --}}
 
 @endsection
