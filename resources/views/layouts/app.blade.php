@@ -120,7 +120,7 @@
                 <a href="{{ url('/pendaftaran') }}"><i class="fas fa-graduation-cap"></i> Pendaftaran Wisuda</a>
             </li>
             <li class="{{ $current_route == 'upload' ? 'active' : '' }}">
-                <a href="{{ url('/upload') }}"><i class="fas fa-upload"></i> Upload Dokumen</a>
+                <a href="{{ url('/Berkas') }}"><i class="fas fa-upload"></i> Upload Dokumen</a>
             </li>
             <li class="{{ $current_route == 'pembayaran' ? 'active' : '' }}">
                 <a href="{{ url('/pembayaran') }}"><i class="fas fa-money-bill-wave"></i> Pembayaran</a>

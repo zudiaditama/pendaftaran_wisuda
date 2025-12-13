@@ -21,7 +21,7 @@ class DashboardController extends Controller
     // Desktop 3
     public function upload()
     {
-        return view('upload.index');
+        return view('Berkas.index');
     }
 
     // Desktop 4
