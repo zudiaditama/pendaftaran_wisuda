@@ -11,6 +11,9 @@ return new class extends Migration
     {
         Schema::create('kehadiran', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('pendaftaran_id')->constrained('pendaftaran')->onDelete('cascade');
+            $table->timestamp('waktu_hadir');
+            $table->string('keterangan')->nullable();
             $table->timestamps();
         });
     }

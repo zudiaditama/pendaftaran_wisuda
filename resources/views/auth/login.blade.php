@@ -245,7 +245,7 @@
 
         <div class="divider">atau</div>
 
-        <button class="btn btn-google">
+        <button type="button" onclick="signInWithGoogle()" class="btn btn-google">
             <img src="https://www.google.com/favicon.ico" alt="Google" width="18">
             Masuk dengan Google
         </button>
@@ -256,7 +256,50 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
+    
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+
+    <script shadow>
+        // CONFIGURASI FIREBASE ANDA
+        const firebaseConfig = {
+            apiKey: "AIzaSyDBeDo9zSBRiY8HHiX8B414D5Awy5avaOQ",
+            authDomain: "pendaftaranwisuda-e2dc5.firebaseapp.com",
+            projectId: "pendaftaranwisuda-e2dc5",
+            storageBucket: "pendaftaranwisuda-e2dc5.firebasestorage.app",
+            messagingSenderId: "589649433880",
+            appId: "1:589649433880:web:39d13af46875a5c516fa6d",
+            measurementId: "G-5EJDLC1QSL"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        function signInWithGoogle() {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            
+            // Set up button loading state
+            const btn = document.querySelector('.btn-google');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Menghubungkan...';
+            btn.disabled = true;
+
+            firebase.auth().signInWithPopup(provider).then((result) => {
+                // Get ID Token
+                result.user.getIdToken().then((idToken) => {
+                    // Send to backend
+                    document.getElementById('firebase_token').value = idToken;
+                    document.getElementById('google-login-form').submit();
+                });
+            }).catch((error) => {
+                console.error("Firebase Login Error:", error.code, error.message);
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+                alert("Gagal login dengan Google: " + error.message);
+            });
+        }
+
         function togglePasswordVisibility() {
             const passwordInput = document.getElementById('password');
             const eyeIcon = document.getElementById('eyeIcon');
@@ -272,5 +315,11 @@
             }
         }
     </script>
+
+    <!-- Hidden form for Google Login -->
+    <form id="google-login-form" action="{{ route('login.google.callback') }}" method="POST" style="display: none;">
+        @csrf
+        <input type="hidden" name="id_token" id="firebase_token">
+    </form>
 </body>
 </html>

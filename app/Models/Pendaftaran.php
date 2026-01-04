@@ -16,7 +16,17 @@ class Pendaftaran extends Model
         'judul_skripsi',
         'pembimbing_1',
         'pembimbing_2',
-        'email_aktif'
+        'email_aktif',
+        'fakultas',
+        'ipk',
+        'status',
+        'qr_token',
+        'qr_generated_at',
+        'sektor_kursi',
+        'kuota_tamu',
+        'jumlah_kursi_tambahan',
+        'bukti_pembayaran',
+        'status_pembayaran'
     ];
 
     public function user()

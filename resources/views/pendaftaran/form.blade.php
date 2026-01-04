@@ -1,6 +1,4 @@
 @extends('layouts.app')
-@section('page-title','Form Pendaftaran')
-@section('page-sub','Lengkapi data identitas')
 
 @section('content')
 <div class="panel">

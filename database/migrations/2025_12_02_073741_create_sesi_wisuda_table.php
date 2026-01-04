@@ -11,6 +11,12 @@ return new class extends Migration
     {
         Schema::create('sesi_wisuda', function (Blueprint $table) {
             $table->id();
+            $table->string('nama_sesi');
+            $table->date('tanggal');
+            $table->string('waktu');
+            $table->string('lokasi');
+            $table->integer('kuota');
+            $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');
             $table->timestamps();
         });
     }
